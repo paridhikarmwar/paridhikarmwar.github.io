@@ -5,6 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Paridhi — UX & Product Designer</title>
 <meta name="description" content="Step into Paridhi's room: a 3D portfolio of UX and product design work.">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}
+</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="image" href="media/room-still.jpg" fetchpriority="high">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.min.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/environments/RoomEnvironment.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/geometries/RoundedBoxGeometry.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/lights/RectAreaLightUniformsLib.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/postprocessing/EffectComposer.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/postprocessing/RenderPass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/postprocessing/GTAOPass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/postprocessing/OutputPass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/postprocessing/Pass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/postprocessing/ShaderPass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/postprocessing/MaskPass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/shaders/CopyShader.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/shaders/GTAOShader.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/shaders/PoissonDenoiseShader.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/math/SimplexNoise.js" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Instrument+Serif:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Manrope:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1449,7 +1469,7 @@ form.cf button{border:0;background:var(--ink);color:var(--paper);border-radius:9
 .btn.ghost{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
 
 /* loader */
-#loader{position:fixed;inset:0;z-index:20;background:#1b1d18;display:grid;place-items:center;transition:opacity .9s ease, visibility .9s}
+#loader{position:fixed;inset:0;z-index:20;background:linear-gradient(rgba(22,24,19,.74),rgba(22,24,19,.86)),url(media/room-still.jpg) center/cover #1b1d18;display:grid;place-items:center;transition:opacity .6s ease, visibility .6s}
 #loader.done{opacity:0;visibility:hidden}
 #loader .in{text-align:center;color:#ece8de;width:min(280px,80vw)}
 #loader h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-style:italic;font-size:36px;letter-spacing:-.01em}
@@ -1461,7 +1481,8 @@ form.cf button{border:0;background:var(--ink);color:var(--paper);border-radius:9
 #loader .track{position:relative}
 #loader .track:after{content:'';position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:ldShim 1.4s linear infinite;will-change:transform}
 @keyframes ldShim{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
-#loader .stage{font-size:11.5px;color:#8d927f;margin-top:12px;min-height:16px;font-weight:600}
+#loader .stage{font-size:11.5px;color:#c2c6b8;margin-top:12px;min-height:16px;font-weight:600}
+#ldSkip{display:block;white-space:nowrap;margin:22px auto 0;font:700 13px Manrope,system-ui,sans-serif;color:#1b1d18;background:#ece8de;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .4s}#ldSkip.on{opacity:1;visibility:visible}#ldSkip:hover{background:#fff}
 #err{display:none;margin-top:18px;font-size:13px;color:#e9b3a0;max-width:300px;line-height:1.5}
 
 
@@ -1524,6 +1545,16 @@ body.room2d #home2d{display:block;position:fixed;inset:0;z-index:2;overflow-y:au
 @media (max-width:350px){.h2-feat b{font-size:22px}.h2-feat .fan img{width:64px;height:84px}.h2-feat .fan img:nth-child(2){right:28px}.h2-feat .fan img:nth-child(3){right:50px}}
 body.room2d .topbar:before{content:'';position:absolute;left:-10px;right:-10px;top:-10px;height:96px;background:linear-gradient(#f3eee6 62%,rgba(243,238,230,0));opacity:0;transition:opacity .25s;pointer-events:none;z-index:-1}
 body.room2d.h2-scrolled .topbar:before{opacity:1}
+@media (min-width:900px){
+  body.room2d #home2d{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(400px,1fr);align-items:center;padding-bottom:0}
+  body.room2d #home2d .h2-hero{aspect-ratio:auto;height:100vh;position:sticky;top:0;align-self:start;grid-row:1 / span 2}
+  body.room2d #home2d .h2-hero:after{top:0;left:auto;width:22%;height:auto;background:linear-gradient(90deg,rgba(243,238,230,0),#f3eee6)}
+  body.room2d #home2d .h2-in{max-width:470px;margin:0 auto;padding:110px 36px 28px}
+  body.room2d #home2d h1{font-size:46px}
+  body.room2d #home2d .h2-3d{grid-column:2;margin:0 auto 32px}
+  body.room2d .topbar:before{display:none}
+  .h2-list button:hover,.h2-list a:hover{transform:translateY(-3px)}
+}
 .h2-3d{display:block;margin:20px auto 0;text-align:center;font-size:13px;color:#665b50;text-decoration:underline;text-underline-offset:3px}
 
 
@@ -1619,6 +1650,27 @@ body.room-night .h2-zoom img.h2-night{opacity:1}
 
 </style>
 <script>
+/* Quick version: computers that can't draw 3D smoothly, slow internet, or a room that takes too long get the fast 2D home instead */
+(function () {
+  var wantRoom = /[?&]room\b/.test(location.search), force = false, noGL = false;
+  if (!wantRoom) {
+    try { if (sessionStorage.getItem('p2d')) force = true; } catch (e) { }
+    try { var c = navigator.connection; if (c && (c.saveData || /2g|3g/.test(c.effectiveType || ''))) force = true; } catch (e) { }
+    try {
+      var cv = document.createElement('canvas'), o = { failIfMajorPerformanceCaveat: true };
+      var gl = cv.getContext('webgl2', o) || cv.getContext('webgl', o);
+      if (!gl) { force = true; var cv2 = document.createElement('canvas'); noGL = !(cv2.getContext('webgl2') || cv2.getContext('webgl')); }
+      else {
+        // a software "graphics card" (link scanners, very old computers) can't draw the room in time
+        var di = gl.getExtension('WEBGL_debug_renderer_info'), rn = di ? String(gl.getParameter(di.UNMASKED_RENDERER_WEBGL)) : '';
+        if (/swiftshader|llvmpipe|software|basic render/i.test(rn)) force = true;
+        var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext();
+      }
+    } catch (e) { force = true; }
+  }
+  window.__wantRoom = wantRoom; window.__force2d = force; window.__noGL = noGL;
+  window.__go2d = function () { try { sessionStorage.setItem('p2d', '1'); } catch (e) { } location.reload(); };
+})();
 (function () {
   var shown = 0, target = 0, done = false, t0 = Date.now(), stage = 'Loading…';
   function $(id) { return document.getElementById(id); }
@@ -1628,25 +1680,42 @@ body.room-night .h2-zoom img.h2-night{opacity:1}
     var el = (Date.now() - t0) / 1000;
     var auto = Math.min(90, 90 * (1 - Math.exp(-el / 3.2)));
     var want = done ? 100 : Math.max(target, auto * .55 + target * .45, target);
-    shown += (want - shown) * (done ? .35 : .12);
-    if (done && shown > 99.4) shown = 100;
+    shown += (want - shown) * (done ? .6 : .12);
+    if (done && shown > 97) shown = 100;
     $('ldPct').textContent = Math.floor(shown);
     $('ldBar').style.width = shown + '%';
     $('ldStage').textContent = stage;
-    if (shown >= 100) { setTimeout(function () { $('loader').classList.add('done'); }, 350); return; }
+    if (shown >= 100) { setTimeout(function () { $('loader').classList.add('done'); }, 120); return; }
     requestAnimationFrame(paint);
   }
   window.__load = {
     set: function (p, s) { target = Math.max(target, p); if (s) stage = s; },
     finish: function () { target = 100; done = true; stage = 'Welcome in'; },
   };
-  document.addEventListener('DOMContentLoaded', paint);
-  // hard cap: never keep visitors waiting more than 10 seconds
-  setTimeout(function () { if (!done) { if (!window.__roomReady) { var e = $('err'); if (e) e.style.display = 'block'; } window.__load.finish(); } }, 9500);
+  document.addEventListener('DOMContentLoaded', function () {
+    paint();
+    // no 3D at all in this browser: show the simple home straight away
+    if (window.__noGL) { document.body.classList.add('room2d'); var r = $('h2Resume'); if (r) r.href = r.getAttribute('data-href'); window.__load.finish(); }
+  });
+  // after 3 s, offer a way out; after 7 s, switch to the quick version on its own
+  setTimeout(function () { if (!window.__roomReady && !done) { var k = $('ldSkip'); if (k) k.classList.add('on'); } }, 3000);
+  function cap(extra) {
+    if (window.__roomReady || done) return;
+    if (document.hidden) {   // opened in a background tab: wait until the visitor actually looks at it
+      document.addEventListener('visibilitychange', function v() { if (!document.hidden) { document.removeEventListener('visibilitychange', v); setTimeout(function () { cap(extra); }, 4000); } });
+      return;
+    }
+    if (window.__force2d) {   // even the quick version didn't start (e.g. a blocked network): show the simple page as it is
+      document.body.classList.add('room2d'); var r = $('h2Resume'); if (r) r.href = r.getAttribute('data-href'); window.__load.finish(); return;
+    }
+    if (!window.__wantRoom && !window.__noGL) {
+      if (target >= 90 && !extra) { setTimeout(function () { cap(true); }, 3000); return; }   // almost there: give it 3 more seconds
+      window.__go2d(); return;
+    }
+    var e = $('err'); if (e) e.style.display = 'block'; window.__load.finish();
+  }
+  setTimeout(function () { cap(false); }, window.__wantRoom ? 12000 : 7000);
 })();
-</script>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}
 </script>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -1675,7 +1744,7 @@ body.room-night .h2-zoom img.h2-night{opacity:1}
 </header>
 
 <main id="home2d" aria-label="Paridhi — portfolio">
-  <div class="h2-hero"><div class="h2-zoom"><img src="media/room-still.jpg" alt="Paridhi's room: a desk with a laptop, phone and photo frame beside a bookshelf"><img class="h2-night" src="media/room-night.jpg" alt="" loading="lazy">
+  <div class="h2-hero"><div class="h2-zoom"><img loading="lazy" src="media/room-still.jpg" alt="Paridhi's room: a desk with a laptop, phone and photo frame beside a bookshelf"><img class="h2-night" src="media/room-night.jpg" alt="" loading="lazy">
     <button class="h2-tag lf" data-visit="laptop" style="left:32.5%;top:63%"><i></i>Work</button>
     <button class="h2-tag" data-visit="about" style="left:46.7%;top:57%"><i></i>About</button>
     <button class="h2-tag dn" data-visit="phone" style="left:19%;top:64.5%"><i></i>Contact</button>
@@ -1687,11 +1756,11 @@ body.room-night .h2-zoom img.h2-night{opacity:1}
   <p class="h2-p">I turn messy problems into simple, usable products, from research to design decisions to shipped screens.</p>
   <div class="h2-list">
     <button class="h2-feat" data-visit="laptop"><span class="tx"><small>3 projects</small><b>Case studies</b><em>Trilyt · District · Decix Lab</em></span>
-      <span class="fan"><img src="media/decix-cover.jpg" alt=""><img src="media/district-cover.jpg" alt=""><img src="media/trilyt-cover.jpg" alt=""></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></button>
+      <span class="fan"><img loading="lazy" src="media/decix-cover.jpg" alt=""><img loading="lazy" src="media/district-cover.jpg" alt=""><img loading="lazy" src="media/trilyt-cover.jpg" alt=""></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></button>
     <div class="h2-grid">
-      <button class="h2-tile t-sage" data-visit="about"><span class="ic av"><img src="media/paridhi.jpg" alt=""></span><b>About me</b><small>How I work</small><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></button>
+      <button class="h2-tile t-sage" data-visit="about"><span class="ic av"><img loading="lazy" src="media/paridhi.jpg" alt=""></span><b>About me</b><small>How I work</small><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></button>
       <button class="h2-tile t-sand" data-visit="notebook"><span class="ic col"><svg viewBox="0 0 48 48"><rect x="9" y="7" width="27" height="34" rx="4" fill="#5f7356"/><rect x="13" y="7" width="23" height="34" rx="3" fill="#7b8f6e"/><rect x="17" y="13" width="14" height="3" rx="1.5" fill="#f3eee6"/><rect x="17" y="19" width="10" height="2.5" rx="1.25" fill="#dfe7d6"/><path d="M29 7h5v12l-2.5-2-2.5 2z" fill="#e0794f"/><rect x="33" y="22" width="5" height="21" rx="2" transform="rotate(28 35.5 32.5)" fill="#f2b84b"/><path d="M38.3 40.6l-2.6 4.8-.6-5.4z" fill="#2a231d"/></svg></span><b>Journey</b><small>Experience &amp; education</small><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></button>
-      <a class="h2-tile t-sky" id="h2Resume" data-ext target="_blank" rel="noopener"><span class="ic col"><svg viewBox="0 0 48 48"><rect x="15" y="15" width="18" height="22" rx="2.5" fill="#fff" stroke="#c9d6e0" stroke-width="1.8"/><rect x="18.5" y="25" width="11" height="2" rx="1" fill="#c9d6e0"/><rect x="18.5" y="29" width="8" height="2" rx="1" fill="#c9d6e0"/><path d="M8 26v10a5 5 0 0 0 5 5h22a5 5 0 0 0 5-5V26" fill="none" stroke="#6d8fa6" stroke-width="4" stroke-linecap="round"/><path d="M24 26V5" stroke="#e0794f" stroke-width="4" stroke-linecap="round"/><path d="M16.5 12.5L24 5l7.5 7.5" fill="none" stroke="#e0794f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="10" r="2.2" fill="#f2b84b"/><circle cx="9" cy="14" r="1.6" fill="#7b8f6e"/></svg></span><b>Resume</b><small>Opens the PDF</small><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      <a class="h2-tile t-sky" id="h2Resume" data-href="https://drive.google.com/file/d/1tk_4NtqA7RB_87vRaNEhVtXqlz5LkntO/view?usp=drive_link" data-ext target="_blank" rel="noopener"><span class="ic col"><svg viewBox="0 0 48 48"><rect x="15" y="15" width="18" height="22" rx="2.5" fill="#fff" stroke="#c9d6e0" stroke-width="1.8"/><rect x="18.5" y="25" width="11" height="2" rx="1" fill="#c9d6e0"/><rect x="18.5" y="29" width="8" height="2" rx="1" fill="#c9d6e0"/><path d="M8 26v10a5 5 0 0 0 5 5h22a5 5 0 0 0 5-5V26" fill="none" stroke="#6d8fa6" stroke-width="4" stroke-linecap="round"/><path d="M24 26V5" stroke="#e0794f" stroke-width="4" stroke-linecap="round"/><path d="M16.5 12.5L24 5l7.5 7.5" fill="none" stroke="#e0794f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="10" r="2.2" fill="#f2b84b"/><circle cx="9" cy="14" r="1.6" fill="#7b8f6e"/></svg></span><b>Resume</b><small>Opens the PDF</small><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
       <button class="h2-tile t-blush" data-visit="phone"><span class="ic col"><svg viewBox="0 0 48 48"><path d="M7 25.5L41 9l-7.5 31.5-10-7.5z" fill="#e0794f"/><path d="M23.5 33L41 9 16.5 28.2z" fill="#c45c35"/><path d="M16.5 28.2l2.4 10.3 4.6-5.5z" fill="#a8492a"/><path d="M5 38c4 .5 7.5-.6 10-3" fill="none" stroke="#7b8f6e" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 4.2"/></svg></span><b>Contact</b><small>Say hello</small><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></button>
     </div>
   </div>
@@ -1714,7 +1783,7 @@ body.room-night .h2-zoom img.h2-night{opacity:1}
 </aside>
 
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer"><div class="lb-bar"><span id="lbCap"></span><button id="lbZoom">Zoom in</button><button id="lbClose" aria-label="Close image">Close ✕</button></div><div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div></div>
-<div id="loader"><div class="in"><h1>Paridhi's room</h1><p>Turning on the lights</p><div class="pct"><span id="ldPct">0</span><sup>%</sup></div><div class="track"><i id="ldBar"></i></div><div class="stage" id="ldStage">Loading…</div><div id="err">The 3D room is still warming up — it will appear in a moment.</div></div></div>
+<div id="loader"><div class="in"><h1>Paridhi's room</h1><p>Turning on the lights</p><div class="pct"><span id="ldPct">0</span><sup>%</sup></div><div class="track"><i id="ldBar"></i></div><div class="stage" id="ldStage">Loading…</div><button id="ldSkip" type="button" onclick="window.__go2d()">Taking long? Open the quick version →</button><div id="err">The 3D room is still warming up — it will appear in a moment.</div></div></div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -2365,7 +2434,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isNarrow = () => innerWidth < 760;
 const coarse = matchMedia('(pointer: coarse)').matches;
 // Phones get a simple, fast start screen instead of the 3D room (add ?room to the address to open the room anyway)
-const ROOM2D = coarse && isNarrow() && !/[?&]room\b/.test(location.search);
+const ROOM2D = ((coarse && isNarrow()) || window.__force2d) && !/[?&]room\b/.test(location.search);
 if (ROOM2D) document.body.classList.add('room2d');
 
 function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -2546,7 +2615,8 @@ function screenTex() {
     const play = makeLoop(v);
     v.addEventListener('canplay', () => { r.ready = true; });
     r.el = v;
-    blobURL(r.src).then(u => { v.src = u; play(); });
+    const go = () => blobURL(r.src).then(u => { v.src = u; play(); });
+    (function wait() { window.__roomReady ? setTimeout(go, 1500) : setTimeout(wait, 300); })();
   });
   addEventListener('pointerdown', () => rects.forEach(r => r.el && r.el.paused && r.el.play().catch(() => { })));
   return t;
@@ -4230,15 +4300,16 @@ addEventListener('resize', () => {
   const L = window.__load || { set() { }, finish() { } };
   if (ROOM2D) {
     $('#h2Status').textContent = 'Open to Product, UX & UI/UX Designer roles'; $('#h2Resume').href = SITE.resumePdf;
+    if (!coarse) { const tp = $('.h2-tip'); if (tp) tp.textContent = 'Click the glowing tags in my room'; const l3 = $('.h2-3d'); if (l3) l3.textContent = 'Try my 3D room instead (needs a faster computer)'; }
     const hm = $('#home2d'); hm.addEventListener('scroll', () => document.body.classList.toggle('h2-scrolled', hm.scrollTop > 260), { passive: true });
     window.__roomReady = true; L.finish();
     const h0 = location.hash.slice(1); if (h0 && (HASH[h0] || h0.startsWith('case-'))) routeHash();
     return;
   }
-  const nextFrame = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+  const nextFrame = () => new Promise(r => document.hidden ? setTimeout(r, 0) : requestAnimationFrame(() => setTimeout(r, 0)));
   L.set(35, 'Unpacking fonts');
   try {
-    await Promise.race([Promise.all(['600 50px Fraunces', '700 140px Fraunces', '600 20px Manrope', '700 92px Manrope', '700 64px Caveat', '500 34px Caveat'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 2000))]);
+    await Promise.race([Promise.all(['600 50px Fraunces', '700 140px Fraunces', '600 20px Manrope', '700 92px Manrope', '700 64px Caveat', '500 34px Caveat'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 1200))]);
   } catch (e) { }
   L.set(50, 'Laying the oak floor'); await nextFrame();
   buildRoom();
@@ -4253,18 +4324,20 @@ addEventListener('resize', () => {
   cam.pos.set(1.1, 1.7, 2.6); cam.look.copy(HOME).add(dirOf(startYaw, -.14));
   L.set(90, 'Turning on the lights'); await nextFrame();
   try { if (renderer.compileAsync) await renderer.compileAsync(scene, camera); else renderer.compile(scene, camera); } catch (e) { renderer.compile(scene, camera); }
-  if (!isNarrow() && !coarse) {
+  // the soft-shadow (AO) effect is added a moment after the room appears, so it doesn't slow the first view
+  const enableAO = () => { if (composer || isNarrow() || coarse) return;
     try {
       const rt = new THREE.WebGLRenderTarget(innerWidth * renderer.getPixelRatio(), innerHeight * renderer.getPixelRatio(), { type: THREE.HalfFloatType, samples: 4 });
       composer = new EffectComposer(renderer, rt);
       composer.addPass(new RenderPass(scene, camera));
       const ao = new GTAOPass(scene, camera, innerWidth, innerHeight);
       ao.updateGtaoMaterial({ radius: .35, distanceExponent: 1.5, thickness: 1, scale: 1.1, samples: 8 });
-      ao.blendIntensity = .9;
+      ao.blendIntensity = 0; { let k = 0; const fi = setInterval(() => { k = Math.min(1, k + .05); ao.blendIntensity = .9 * k; if (k >= 1) clearInterval(fi); }, 40); }  // fade in gently
       composer.addPass(ao);
       composer.addPass(new OutputPass());
     } catch (e) { console.warn('AO unavailable', e); composer = null; }
-  }
+  };
+  setTimeout(enableAO, 2800);
   requestAnimationFrame(t => { last = t; frame(t); });
   window.__roomReady = true;
   requestAnimationFrame(() => requestAnimationFrame(() => L.finish()));
