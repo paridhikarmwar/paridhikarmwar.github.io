@@ -1482,12 +1482,89 @@ form.cf button{border:0;background:var(--ink);color:var(--paper);border-radius:9
 #loader .track:after{content:'';position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:ldShim 1.4s linear infinite;will-change:transform}
 @keyframes ldShim{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
 #loader .stage{font-size:11.5px;color:#c2c6b8;margin-top:12px;min-height:16px;font-weight:600}
-#ldSkip{display:block;white-space:nowrap;margin:22px auto 0;font:700 13px Manrope,system-ui,sans-serif;color:#1b1d18;background:#ece8de;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .4s}#ldSkip.on{opacity:1;visibility:visible}#ldSkip:hover{background:#fff}
+html.deep #loader{display:none}
+html.deep body{background:#f6f0e8}
+#ldSkip{display:none;white-space:nowrap;margin:22px auto 0;font:700 13px Manrope,system-ui,sans-serif;color:#1b1d18;background:#ece8de;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .4s}#ldSkip.on{opacity:1;visibility:visible}#ldSkip:hover{background:#fff}
 #err{display:none;margin-top:18px;font-size:13px;color:#e9b3a0;max-width:300px;line-height:1.5}
 
 
 /* simple phone home (no 3D): phones get a fast, clean start screen; ?room opens the 3D room anyway */
 #home2d{display:none}
+/* phone: expanding cards with the real objects from my room; they take turns opening on their own */
+.xc{display:flex;gap:8px;height:300px}
+.xc-c{position:relative;flex:1 1 0;min-width:0;border:0;border-radius:22px;background:#fff !important;box-shadow:0 1px 0 rgba(42,35,29,.05),0 10px 24px -18px rgba(40,28,18,.4);padding:0;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:#2a231d;text-decoration:none;-webkit-tap-highlight-color:transparent;
+  transition:flex-grow .7s cubic-bezier(.4,.1,.2,1),box-shadow .5s}
+.xc-c.on{flex-grow:5.2;box-shadow:0 1px 0 rgba(42,35,29,.05),0 22px 36px -20px rgba(40,28,18,.55)}
+.xc-c:before{content:'';position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.42);background:var(--tint);transition:transform .7s cubic-bezier(.4,.1,.2,1)}
+.xc-c.on:before{transform:translate(-50%,-62%) scale(.78)}
+.xc-c .ob{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);display:grid;place-items:center;width:100%;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.xc-c .ob img{display:block;max-width:78%;max-height:54px;width:auto;height:auto;filter:drop-shadow(0 8px 7px rgba(40,25,12,.3));transition:max-height .7s cubic-bezier(.4,.1,.2,1),max-width .7s}
+.xc-c.on .ob{transform:translate(-50%,-62%)}
+.xc-c.on .ob img{max-height:132px;max-width:84%}
+.xc-c .ob.fr span{display:block;width:34px;height:42px;padding:3px;background:#5a3f2c;border-radius:3px;box-shadow:0 8px 8px -3px rgba(40,25,12,.4);transition:width .7s,height .7s,padding .7s}
+.xc-c .ob.fr span i{display:block;width:100%;height:100%;border:2px solid #fbf8f2;background:url(media/paridhi.jpg) 50% 22%/cover}
+.xc-c.on .ob.fr span{width:96px;height:120px;padding:6px}
+.xc-c .lab{position:absolute;left:50%;bottom:16px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font-weight:800;font-size:13px;white-space:nowrap;transition:opacity .3s}
+.xc-c .tx{position:absolute;left:14px;right:14px;bottom:14px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .45s;pointer-events:none;z-index:2}
+.xc-c .tx b{display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;line-height:1.05;white-space:nowrap}
+.xc-c .tx small{display:block;font-size:12px;font-weight:600;color:#5c5249;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xc-c .tx u{display:inline-flex;align-items:center;gap:5px;margin-top:9px;text-decoration:none;font-size:12px;font-weight:800;color:#fff;background:#2a231d;padding:7px 11px;border-radius:999px}
+.xc-c.on .tx{opacity:1;transform:none;transition-delay:.3s,.3s}
+.xc-c.on .lab{opacity:0}
+.xc-c.pop .ob{transform:translate(-50%,-66%) scale(1.18) rotate(-4deg)}
+.xc-bar{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.xc-bar i{width:6px;height:6px;border-radius:3px;background:#cfc6ba;overflow:hidden;position:relative;transition:width .4s}
+.xc-bar i.on{width:26px}
+.xc-bar i.on:after{content:'';position:absolute;inset:0;background:#5f7356;transform-origin:0 50%;animation:xcT var(--xcT,3.2s) linear forwards}
+.xc.paused+.xc-bar i.on:after{animation:none;transform:none}
+
+.pv-sw{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#e9e2d7;margin:-4px 0 14px}
+.pv-sw button{border:0;font:800 12px Manrope,sans-serif;padding:7px 12px;border-radius:999px;background:none;color:#5c5249}
+.pv-sw button.on{background:#fff;color:#2a231d;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+/* carousel: white cards slide by on their own; the one in the middle is bigger */
+.oc{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:10px 13% 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.oc::-webkit-scrollbar{display:none}
+.oc-c{flex:0 0 74%;scroll-snap-align:center;position:relative;display:flex;flex-direction:column;border:0;padding:0;border-radius:26px;background:#fff;text-align:left;font:inherit;color:#2a231d;text-decoration:none;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 1px 0 rgba(42,35,29,.05),0 18px 34px -22px rgba(40,28,18,.55);transform:scale(.9);opacity:.75;transition:transform .5s cubic-bezier(.3,1.2,.5,1),opacity .4s}
+.oc-c.on{transform:none;opacity:1}
+.oc-c .pic{position:relative;margin:10px 10px 0;height:190px;border-radius:20px;background:var(--tint);display:grid;place-items:center;overflow:hidden}
+.oc-c .pic:after{content:'';position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(rgba(122,82,53,0),rgba(122,82,53,.18))}
+.oc-c .ob{position:relative;z-index:1;transform:scale(.8);transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.oc-c .ob img{display:block;max-height:140px;max-width:200px;width:auto;height:auto;filter:drop-shadow(0 12px 10px rgba(40,25,12,.3))}
+.oc-c .ob.fr span{display:block;width:100px;height:124px;padding:6px;background:#5a3f2c;border-radius:3px;box-shadow:0 12px 12px -4px rgba(40,25,12,.4)}
+.oc-c .ob.fr span i{display:block;width:100%;height:100%;border:3px solid #fbf8f2;background:url(media/paridhi.jpg) 50% 22%/cover}
+.oc-c.on .ob{transform:scale(1.08)}
+.oc-c.pop .ob{transform:scale(1.28) translateY(-6px) rotate(-4deg)}
+.oc-c .tx{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:14px 16px 16px}
+.oc-c .tx b{display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:23px;line-height:1.05}
+.oc-c .tx small{display:block;font-size:12.5px;font-weight:600;color:#5c5249;margin-top:3px}
+.oc-c .tx u{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#2a231d;color:#fff;text-decoration:none}
+.oc-c .tx u svg{width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){.oc-c,.oc-c .ob{transition:none}}
+
+/* vertical version: cards stacked; the open one is tall, the others are slim rows */
+.xc.vert{flex-direction:column;height:480px}
+.vert .xc-c{flex:1 1 0;min-height:0}
+.vert .xc-c.on{flex-grow:5.2}
+.vert .xc-c:before{left:42px;top:50%;width:260px;transform:translate(-50%,-50%) scale(.16)}
+.vert .xc-c.on:before{left:70%;top:48%;transform:translate(-50%,-50%) scale(.9)}
+.vert .xc-c .ob{left:42px;top:50%;width:64px;transform:translate(-50%,-50%);transition:left .7s cubic-bezier(.4,.1,.2,1),top .7s,width .7s,transform .7s cubic-bezier(.3,1.3,.5,1)}
+.vert .xc-c .ob img{max-height:32px;max-width:100%}
+.vert .xc-c.on .ob{left:70%;top:48%;width:56%;transform:translate(-50%,-50%)}
+.vert .xc-c.on .ob img{max-height:170px;max-width:100%}
+.vert .xc-c .ob.fr span{width:26px;height:32px;padding:2px}
+.vert .xc-c.on .ob.fr span{width:116px;height:146px;padding:7px}
+.vert .xc-c .lab{writing-mode:horizontal-tb;transform:translateY(-50%);left:84px;right:20px;top:50%;bottom:auto;font-size:15px;display:flex;align-items:center;justify-content:space-between}
+.vert .xc-c .lab:after{content:'›';color:#9a8f83;font-size:22px;line-height:1}
+.vert .xc-c .tx{right:50%;bottom:18px}
+.vert .xc-c .tx b{font-size:25px;white-space:normal}
+.vert .xc-c .tx small{white-space:normal}
+.vert .xc-c.pop .ob{transform:translate(-50%,-56%) scale(1.15) rotate(-4deg)}
+@keyframes xcT{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.xc-c,.xc-c .ob,.xc-c .ob img{transition:none}}
+
+
+
 body.room2d #scene,body.room2d .vignette,body.room2d .grain,body.room2d #photoBtn,body.room2d [data-tour],body.room2d #hint,body.room2d #labels,body.room2d #bubble{display:none!important}
 body.room2d{background:#f3eee6}
 body.room2d #home2d{display:block;position:fixed;inset:0;z-index:2;overflow-y:auto;background:#f3eee6;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
@@ -1545,17 +1622,65 @@ body.room2d #home2d{display:block;position:fixed;inset:0;z-index:2;overflow-y:au
 @media (max-width:350px){.h2-feat b{font-size:22px}.h2-feat .fan img{width:64px;height:84px}.h2-feat .fan img:nth-child(2){right:28px}.h2-feat .fan img:nth-child(3){right:50px}}
 body.room2d .topbar:before{content:'';position:absolute;left:-10px;right:-10px;top:-10px;height:96px;background:linear-gradient(#f3eee6 62%,rgba(243,238,230,0));opacity:0;transition:opacity .25s;pointer-events:none;z-index:-1}
 body.room2d.h2-scrolled .topbar:before{opacity:1}
-@media (min-width:900px){
-  body.room2d #home2d{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(400px,1fr);align-items:center;padding-bottom:0}
-  body.room2d #home2d .h2-hero{aspect-ratio:auto;height:100vh;position:sticky;top:0;align-self:start;grid-row:1 / span 2}
-  body.room2d #home2d .h2-hero:after{top:0;left:auto;width:22%;height:auto;background:linear-gradient(90deg,rgba(243,238,230,0),#f3eee6)}
-  body.room2d #home2d .h2-in{max-width:470px;margin:0 auto;padding:110px 36px 28px}
-  body.room2d #home2d h1{font-size:46px}
-  body.room2d #home2d .h2-3d{grid-column:2;margin:0 auto 32px}
-  body.room2d .topbar:before{display:none}
-  .h2-list button:hover,.h2-list a:hover{transform:translateY(-3px)}
-}
 .h2-3d{display:block;margin:20px auto 0;text-align:center;font-size:13px;color:#665b50;text-decoration:underline;text-underline-offset:3px}
+/* ---- phone home v2: a room you can swipe around, then a sheet with the work ---- */
+body.room2d #home2d{scroll-behavior:smooth}
+#home2d .h2-hero{aspect-ratio:auto;height:84svh;min-height:520px;max-height:860px;position:relative;overflow:hidden;background:#cfd5c4;touch-action:pan-y}
+#home2d .h2-hero:before{content:'';position:absolute;inset:0 0 auto;height:130px;background:linear-gradient(rgba(30,26,22,.38),rgba(30,26,22,0));z-index:2;pointer-events:none}
+#home2d .h2-hero:after{display:none}
+.m-pan{position:absolute;top:0;left:0;height:100%;aspect-ratio:3/2;will-change:transform;cursor:grab}
+.m-pan:active{cursor:grabbing}
+.m-room{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.m-pan img.h2-night{opacity:0;transition:opacity .7s}
+body.room-night .m-pan img.h2-night{opacity:1}
+#home2d .h2-tag{animation:h2pop .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:1.2s}
+#home2d .h2-tag:nth-of-type(2){animation-delay:1.35s}#home2d .h2-tag:nth-of-type(3){animation-delay:1.5s}#home2d .h2-tag:nth-of-type(4){animation-delay:1.65s}
+#home2d .h2-tip{display:inline-flex;align-items:center;gap:6px;bottom:44px;background:rgba(30,26,22,.62);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:7px 12px;transition:opacity .4s}
+#home2d .h2-tip svg{width:15px;height:15px}
+#home2d .h2-tip.gone{opacity:0}
+.m-sheet{position:relative;z-index:3;margin:-28px auto 0;max-width:560px;background:#f3eee6;border-radius:28px 28px 0 0;padding:12px 22px 10px;box-shadow:0 -18px 40px -20px rgba(30,26,22,.35)}
+.m-grab{display:block;width:40px;height:4px;border-radius:4px;background:#d6ccbf;margin:0 auto 14px}
+.m-who{display:flex;align-items:center;gap:12px;margin-top:-46px}
+.m-who img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:4px solid #f3eee6;box-shadow:0 10px 24px -10px rgba(30,26,22,.5);flex:none}
+.m-who .h2-st{margin-top:34px;font-size:9.5px;padding:6px 0;background:none}
+#home2d .m-sheet h1{margin-top:14px;font-size:36px}
+.m-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.m-stats div{background:#fffdf9;border-radius:18px;padding:14px 14px 13px;box-shadow:0 1px 0 rgba(42,35,29,.06)}
+.m-stats b{display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:30px;line-height:1;color:#5f7356}
+.m-stats span{display:block;font-size:12px;line-height:1.35;color:#5c5249;margin-top:6px;font-weight:600}
+.m-head{display:flex;align-items:baseline;justify-content:space-between;margin:30px 0 12px}
+.m-head h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;color:#2a231d}
+.m-head span{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:#5c5249}
+.m-head span svg{width:14px;height:14px;animation:mNudge 1.6s ease-in-out infinite}
+@keyframes mNudge{50%{transform:translateX(4px)}}
+.m-rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:4px 22px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.m-rail::-webkit-scrollbar{display:none}
+.m-card{flex:0 0 80%;max-width:340px;scroll-snap-align:center;position:relative;display:flex;flex-direction:column;text-align:left;border:0;padding:0;border-radius:26px;overflow:hidden;background:var(--bg);color:#2a231d;font:inherit;cursor:pointer;box-shadow:0 18px 34px -22px rgba(30,26,22,.55);transition:transform .25s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent}
+.m-card:active{transform:scale(.97)}
+.m-img{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--ac)}
+.m-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.m-card:active .m-img img{transform:scale(1.04)}
+.m-num{position:absolute;top:12px;left:12px;font:800 11px/1 Manrope,sans-serif;letter-spacing:.08em;color:#fff;background:rgba(20,18,16,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:6px 9px;border-radius:999px}
+.m-tx{display:flex;flex-direction:column;padding:15px 16px 16px;flex:1}
+.m-tx small{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ac)}
+.m-tx b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:25px;line-height:1.05;margin-top:6px}
+.m-tx em{font-style:normal;font-size:13.5px;line-height:1.4;color:#5c5249;margin-top:6px;flex:1}
+.m-read{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;font-weight:800;color:var(--ac)}
+.m-read svg{width:15px;height:15px}
+.m-dots{display:flex;justify-content:center;gap:6px;margin-top:-4px}
+.m-dots i{width:7px;height:7px;border-radius:7px;background:#d6ccbf;transition:width .3s,background .3s}
+.m-dots i.on{width:22px;background:#5f7356}
+#home2d .h2-list{margin-top:0}
+.m-cta{margin-top:26px;border-radius:26px;padding:22px 20px;background:#2f3a2b;color:#f3eee6;position:relative;overflow:hidden}
+.m-cta:before{content:'';position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(rgba(242,184,75,.45),rgba(242,184,75,0) 70%)}
+.m-cta b{display:block;position:relative;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;line-height:1.1}
+.m-cta span{display:block;position:relative;font-size:13.5px;color:#d9ddd0;margin-top:8px}
+.m-cta div{position:relative;display:flex;gap:10px;margin-top:16px}
+.m-cta button,.m-cta a{display:inline-flex;align-items:center;gap:6px;font:800 14px Manrope,sans-serif;border-radius:999px;padding:12px 16px;text-decoration:none;border:0;cursor:pointer}
+.m-cta button{background:#fff;color:#2a231d}.m-cta button svg{width:15px;height:15px}
+.m-cta a{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+#home2d .h2-3d{margin:22px auto 26px}
+@media (prefers-reduced-motion:reduce){.m-head span svg{animation:none}}
 
 
 /* lamp pull-cord: switches the room between day and night lighting (the interface itself always stays light) */
@@ -1650,26 +1775,14 @@ body.room-night .h2-zoom img.h2-night{opacity:1}
 
 </style>
 <script>
-/* Quick version: computers that can't draw 3D smoothly, slow internet, or a room that takes too long get the fast 2D home instead */
+/* Loading screen: shown only when someone opens the home page. Links straight to a page (a case study, About…) open that page at once. */
 (function () {
-  var wantRoom = /[?&]room\b/.test(location.search), force = false, noGL = false;
-  if (!wantRoom) {
-    try { if (sessionStorage.getItem('p2d')) force = true; } catch (e) { }
-    try { var c = navigator.connection; if (c && (c.saveData || /2g|3g/.test(c.effectiveType || ''))) force = true; } catch (e) { }
-    try {
-      var cv = document.createElement('canvas'), o = { failIfMajorPerformanceCaveat: true };
-      var gl = cv.getContext('webgl2', o) || cv.getContext('webgl', o);
-      if (!gl) { force = true; var cv2 = document.createElement('canvas'); noGL = !(cv2.getContext('webgl2') || cv2.getContext('webgl')); }
-      else {
-        // a software "graphics card" (link scanners, very old computers) can't draw the room in time
-        var di = gl.getExtension('WEBGL_debug_renderer_info'), rn = di ? String(gl.getParameter(di.UNMASKED_RENDERER_WEBGL)) : '';
-        if (/swiftshader|llvmpipe|software|basic render/i.test(rn)) force = true;
-        var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext();
-      }
-    } catch (e) { force = true; }
-  }
-  window.__wantRoom = wantRoom; window.__force2d = force; window.__noGL = noGL;
-  window.__go2d = function () { try { sessionStorage.setItem('p2d', '1'); } catch (e) { } location.reload(); };
+  var noGL = false;
+  try { var cv = document.createElement('canvas'); noGL = !(cv.getContext('webgl2') || cv.getContext('webgl')); } catch (e) { noGL = true; }
+  var h = decodeURIComponent(location.hash.slice(1));
+  window.__noGL = noGL;
+  window.__deep = !noGL && /^(case-[\w-]+|about|work|journey|contact)$/.test(h);
+  if (window.__deep) document.documentElement.classList.add('deep');
 })();
 (function () {
   var shown = 0, target = 0, done = false, t0 = Date.now(), stage = 'Loading…';
@@ -1694,27 +1807,19 @@ body.room-night .h2-zoom img.h2-night{opacity:1}
   };
   document.addEventListener('DOMContentLoaded', function () {
     paint();
-    // no 3D at all in this browser: show the simple home straight away
+    // this browser can't draw 3D at all: show the simple home page instead of a broken room
     if (window.__noGL) { document.body.classList.add('room2d'); var r = $('h2Resume'); if (r) r.href = r.getAttribute('data-href'); window.__load.finish(); }
   });
-  // after 3 s, offer a way out; after 7 s, switch to the quick version on its own
-  setTimeout(function () { if (!window.__roomReady && !done) { var k = $('ldSkip'); if (k) k.classList.add('on'); } }, 3000);
-  function cap(extra) {
+  // safety net: never leave the loading screen up for more than 12 seconds of looking at it
+  function cap() {
     if (window.__roomReady || done) return;
-    if (document.hidden) {   // opened in a background tab: wait until the visitor actually looks at it
-      document.addEventListener('visibilitychange', function v() { if (!document.hidden) { document.removeEventListener('visibilitychange', v); setTimeout(function () { cap(extra); }, 4000); } });
+    if (document.hidden) {   // opened in a background tab: count only the time the visitor is actually looking
+      document.addEventListener('visibilitychange', function v() { if (!document.hidden) { document.removeEventListener('visibilitychange', v); setTimeout(cap, 5000); } });
       return;
-    }
-    if (window.__force2d) {   // even the quick version didn't start (e.g. a blocked network): show the simple page as it is
-      document.body.classList.add('room2d'); var r = $('h2Resume'); if (r) r.href = r.getAttribute('data-href'); window.__load.finish(); return;
-    }
-    if (!window.__wantRoom && !window.__noGL) {
-      if (target >= 90 && !extra) { setTimeout(function () { cap(true); }, 3000); return; }   // almost there: give it 3 more seconds
-      window.__go2d(); return;
     }
     var e = $('err'); if (e) e.style.display = 'block'; window.__load.finish();
   }
-  setTimeout(function () { cap(false); }, window.__wantRoom ? 12000 : 7000);
+  setTimeout(cap, 12000);
 })();
 </script>
 <script type="text/javascript">
@@ -1744,29 +1849,33 @@ body.room-night .h2-zoom img.h2-night{opacity:1}
 </header>
 
 <main id="home2d" aria-label="Paridhi — portfolio">
-  <div class="h2-hero"><div class="h2-zoom"><img loading="lazy" src="media/room-still.jpg" alt="Paridhi's room: a desk with a laptop, phone and photo frame beside a bookshelf"><img class="h2-night" src="media/room-night.jpg" alt="" loading="lazy">
-    <button class="h2-tag lf" data-visit="laptop" style="left:32.5%;top:63%"><i></i>Work</button>
-    <button class="h2-tag" data-visit="about" style="left:46.7%;top:57%"><i></i>About</button>
-    <button class="h2-tag dn" data-visit="phone" style="left:19%;top:64.5%"><i></i>Contact</button>
-    <button class="h2-tag" data-visit="notebook" style="left:66%;top:33%"><i></i>Journey</button>
-  </div><span class="h2-tip">Tap the glowing tags in my room</span></div>
-  <div class="h2-in">
-  <div><span class="h2-st"><i></i><span id="h2Status"></span></span></div>
-  <h1>Hi, I’m Paridhi.<br><em>UX &amp; Product Designer</em></h1>
-  <p class="h2-p">I turn messy problems into simple, usable products, from research to design decisions to shipped screens.</p>
-  <div class="h2-list">
-    <button class="h2-feat" data-visit="laptop"><span class="tx"><small>3 projects</small><b>Case studies</b><em>Trilyt · District · Decix Lab</em></span>
-      <span class="fan"><img loading="lazy" src="media/decix-cover.jpg" alt=""><img loading="lazy" src="media/district-cover.jpg" alt=""><img loading="lazy" src="media/trilyt-cover.jpg" alt=""></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></button>
-    <div class="h2-grid">
-      <button class="h2-tile t-sage" data-visit="about"><span class="ic av"><img loading="lazy" src="media/paridhi.jpg" alt=""></span><b>About me</b><small>How I work</small><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></button>
-      <button class="h2-tile t-sand" data-visit="notebook"><span class="ic col"><svg viewBox="0 0 48 48"><rect x="9" y="7" width="27" height="34" rx="4" fill="#5f7356"/><rect x="13" y="7" width="23" height="34" rx="3" fill="#7b8f6e"/><rect x="17" y="13" width="14" height="3" rx="1.5" fill="#f3eee6"/><rect x="17" y="19" width="10" height="2.5" rx="1.25" fill="#dfe7d6"/><path d="M29 7h5v12l-2.5-2-2.5 2z" fill="#e0794f"/><rect x="33" y="22" width="5" height="21" rx="2" transform="rotate(28 35.5 32.5)" fill="#f2b84b"/><path d="M38.3 40.6l-2.6 4.8-.6-5.4z" fill="#2a231d"/></svg></span><b>Journey</b><small>Experience &amp; education</small><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></button>
-      <a class="h2-tile t-sky" id="h2Resume" data-href="https://drive.google.com/file/d/1tk_4NtqA7RB_87vRaNEhVtXqlz5LkntO/view?usp=drive_link" data-ext target="_blank" rel="noopener"><span class="ic col"><svg viewBox="0 0 48 48"><rect x="15" y="15" width="18" height="22" rx="2.5" fill="#fff" stroke="#c9d6e0" stroke-width="1.8"/><rect x="18.5" y="25" width="11" height="2" rx="1" fill="#c9d6e0"/><rect x="18.5" y="29" width="8" height="2" rx="1" fill="#c9d6e0"/><path d="M8 26v10a5 5 0 0 0 5 5h22a5 5 0 0 0 5-5V26" fill="none" stroke="#6d8fa6" stroke-width="4" stroke-linecap="round"/><path d="M24 26V5" stroke="#e0794f" stroke-width="4" stroke-linecap="round"/><path d="M16.5 12.5L24 5l7.5 7.5" fill="none" stroke="#e0794f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="10" r="2.2" fill="#f2b84b"/><circle cx="9" cy="14" r="1.6" fill="#7b8f6e"/></svg></span><b>Resume</b><small>Opens the PDF</small><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-      <button class="h2-tile t-blush" data-visit="phone"><span class="ic col"><svg viewBox="0 0 48 48"><path d="M7 25.5L41 9l-7.5 31.5-10-7.5z" fill="#e0794f"/><path d="M23.5 33L41 9 16.5 28.2z" fill="#c45c35"/><path d="M16.5 28.2l2.4 10.3 4.6-5.5z" fill="#a8492a"/><path d="M5 38c4 .5 7.5-.6 10-3" fill="none" stroke="#7b8f6e" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 4.2"/></svg></span><b>Contact</b><small>Say hello</small><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></button>
+  <div class="h2-hero" id="mHero"><div class="m-pan" id="mPan">
+      <img class="m-room" src="media/room-pano-day.jpg" alt="Paridhi's room: a desk with a laptop, phone and photo frame beside a bookshelf" fetchpriority="high"><img class="h2-night m-room" data-src="media/room-pano-night.jpg" alt="">
+      <button class="h2-tag lf" data-visit="phone" style="left:28.9%;top:58.4%"><i></i>Contact</button>
+      <button class="h2-tag dn" data-visit="laptop" style="left:37.8%;top:57.4%"><i></i>Work</button>
+      <button class="h2-tag" data-visit="about" style="left:47.6%;top:51.6%"><i></i>About me</button>
+      <button class="h2-tag lf" data-visit="notebook" style="left:57.6%;top:43%"><i></i>Journey</button>
     </div>
+    <span class="h2-tip" id="mTip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h8M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg>Swipe to look around · tap a glowing tag</span>
   </div>
-  <a class="h2-3d" href="?room">View my 3D room instead (best on a laptop)</a>
-</div></main>
-<button id="cord" type="button" aria-label="Pull the lamp cord to switch the room lights" aria-pressed="false"><span class="cord-line"></span><span class="cord-knob"></span><span class="cord-tip">Pull for lights</span></button>
+  <div class="m-sheet">
+    <span class="m-grab"></span>
+    <div class="m-who"><img src="media/paridhi.jpg" alt="Paridhi" width="64" height="64"><span class="h2-st"><i></i><span id="h2Status"></span></span></div>
+    <h1>Hi, I’m Paridhi.<br><em>UX &amp; Product Designer</em></h1>
+    <p class="h2-p">I turn messy problems into simple, usable products, from research to design decisions to shipped screens.</p>
+    <div class="m-head"><h2>Get to know me</h2></div>
+    <div class="xc vert" id="vc">
+      <button class="xc-c t-sage on" data-obj="laptop" style="--tint:#e3eadb" aria-label="My work: 3 case studies"><span class="ob"><img src="media/m-obj-laptop.webp" alt="" width="146" height="119"></span><span class="lab">My work</span><span class="tx"><b>My work</b><small>3 case studies</small><u>Open <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></u></span></button>
+      <button class="xc-c t-sand" data-obj="notebook" style="--tint:#f1e6d3" aria-label="Journey: Experience &amp; education"><span class="ob"><img src="media/m-obj-notebook.webp" alt="" width="99" height="128"></span><span class="lab">Journey</span><span class="tx"><b>Journey</b><small>Experience &amp; education</small><u>Open <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></u></span></button>
+      <button class="xc-c t-sage" data-obj="about" style="--tint:#e6ecdf" aria-label="About me: How I work"><span class="ob fr"><span><i></i></span></span><span class="lab">About me</span><span class="tx"><b>About me</b><small>How I work</small><u>Open <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></u></span></button>
+      <a class="xc-c t-sky" data-obj="poster" id="h2Resume" style="--tint:#e0e8ec" aria-label="Resume: 2-page PDF" data-href="https://drive.google.com/file/d/1tk_4NtqA7RB_87vRaNEhVtXqlz5LkntO/view?usp=drive_link" data-ext target="_blank" rel="noopener"><span class="ob"><img src="media/m-obj-poster.webp" alt="" width="113" height="130"></span><span class="lab">Resume</span><span class="tx"><b>Resume</b><small>2-page PDF</small><u>Open PDF <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></u></span></a>
+      <button class="xc-c t-blush" data-obj="phone" style="--tint:#f4e1d8" aria-label="Contact: Say hello"><span class="ob"><img src="media/m-obj-phone.webp" alt="" width="95" height="130"></span><span class="lab">Contact</span><span class="tx"><b>Contact</b><small>Say hello</small><u>Open <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></u></span></button>
+    </div>
+    <div class="xc-bar" id="vcBar" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <div class="m-cta"><b>Let’s build something people love.</b><span>Open to Product, UX and UI/UX designer roles.</span><div><button data-visit="phone">Say hello <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></button><a href="https://www.linkedin.com/in/paridhi-karmwar" target="_blank" rel="noopener">LinkedIn</a></div></div>
+    <a class="h2-3d" href="?room">Prefer the full 3D room? Open it on a laptop</a>
+  </div>
+</main><button id="cord" type="button" aria-label="Pull the lamp cord to switch the room lights" aria-pressed="false"><span class="cord-line"></span><span class="cord-knob"></span><span class="cord-tip">Pull for lights</span></button>
 <div id="labels"></div>
 <div id="bubble" role="status" aria-live="polite"></div>
 <div class="pbar" id="pbar"><span>Photo mode · drag to frame your shot</span><button id="pDN">Day / night</button><button class="pri" id="pSnap">Capture image</button><button id="pExit">Exit</button></div>
@@ -1783,7 +1892,7 @@ body.room-night .h2-zoom img.h2-night{opacity:1}
 </aside>
 
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer"><div class="lb-bar"><span id="lbCap"></span><button id="lbZoom">Zoom in</button><button id="lbClose" aria-label="Close image">Close ✕</button></div><div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div></div>
-<div id="loader"><div class="in"><h1>Paridhi's room</h1><p>Turning on the lights</p><div class="pct"><span id="ldPct">0</span><sup>%</sup></div><div class="track"><i id="ldBar"></i></div><div class="stage" id="ldStage">Loading…</div><button id="ldSkip" type="button" onclick="window.__go2d()">Taking long? Open the quick version →</button><div id="err">The 3D room is still warming up — it will appear in a moment.</div></div></div>
+<div id="loader"><div class="in"><h1>Paridhi's room</h1><p>Turning on the lights</p><div class="pct"><span id="ldPct">0</span><sup>%</sup></div><div class="track"><i id="ldBar"></i></div><div class="stage" id="ldStage">Loading…</div><div id="err">The 3D room is still warming up — it will appear in a moment.</div></div></div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -2434,7 +2543,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isNarrow = () => innerWidth < 760;
 const coarse = matchMedia('(pointer: coarse)').matches;
 // Phones get a simple, fast start screen instead of the 3D room (add ?room to the address to open the room anyway)
-const ROOM2D = ((coarse && isNarrow()) || window.__force2d) && !/[?&]room\b/.test(location.search);
+const ROOM2D = ((coarse && isNarrow()) || window.__noGL) && !/[?&]room\b/.test(location.search);
 if (ROOM2D) document.body.classList.add('room2d');
 
 function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -3695,7 +3804,7 @@ function closePanel(returnHome = true) {
   cam.tShift.set(0, 0);
   setObjOpen(key, false);
   setHash('');
-  if (returnHome && !ROOM2D) backHome(key);
+  if (returnHome && !ROOM2D && window.__roomReady) backHome(key);
 }
 function backHome(key) {
   const { yaw, pitch } = yawPitchTo(OBJ[key].anchor);
@@ -4013,7 +4122,7 @@ function openResume() {
 }
 function visit(key, { fast = false, caseId = null } = {}) {
   if (key === 'poster' && SITE.resumePdf) { openResume(); return; }
-  if (ROOM2D) { if (panelKey) closePanel(false); openPanel(key, caseId); return; } // always the real PDF, never the built-in sample resume
+  if (ROOM2D || !window.__roomReady) { if (panelKey) closePanel(false); openPanel(key, caseId); return; } // phones, or the room is still being set up: open the page straight away
   const o = OBJ[key]; if (!o) return;
   const token = ++visitToken; tourOn = false; clearTimeout(tourTimer);
   if (panelKey) closePanel(false);
@@ -4094,6 +4203,28 @@ const setMenu = on => { document.body.classList.toggle('menu-open', on); $('#men
 $('#menuBtn').addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
 $('#scrim').addEventListener('click', () => setMenu(false));
 document.querySelectorAll('[data-visit]').forEach(b => b.addEventListener('click', () => { setMenu(false); visit(b.dataset.visit); }));
+// vertical version: the same cards stacked, taking turns opening by themselves; tap a card to open it, tap it again to go in
+(function () {
+  const box = document.getElementById('vc'); if (!box) return;
+  const cards = [...box.children], dots = [...document.querySelectorAll('#vcBar i')], STEP = 3200;
+  let cur = 0, timer = 0, hold = 0, seen = false;
+  const show = i => { cur = (i + cards.length) % cards.length; cards.forEach((c, j) => c.classList.toggle('on', j === cur)); dots.forEach((d, j) => { d.classList.remove('on'); if (j === cur) { void d.offsetWidth; d.classList.add('on'); } }); };
+  const tick = () => { clearTimeout(timer); if (reduceMotion || !seen || document.hidden || Date.now() < hold || panelKey) { box.classList.add('paused'); timer = setTimeout(tick, 600); return; } box.classList.remove('paused'); timer = setTimeout(() => { show(cur + 1); tick(); }, STEP); };
+  document.documentElement.style.setProperty('--xcT', STEP / 1000 + 's');
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) { show(cur); tick(); } }, { threshold: .5 }).observe(box);
+  cards.forEach((c, j) => c.addEventListener('click', e => {
+    hold = Date.now() + 7000;   // the visitor is choosing: stop the turns for a while
+    if (j !== cur) { e.preventDefault(); show(j); tick(); return; }
+    const k = c.dataset.obj; c.classList.add('pop'); try { navigator.vibrate && navigator.vibrate(8); } catch (_) { }
+    if (k === 'poster') { setTimeout(() => c.classList.remove('pop'), 700); return; }   // the resume link opens by itself
+    e.preventDefault(); setTimeout(() => { visit(k); setTimeout(() => c.classList.remove('pop'), 500); }, reduceMotion ? 0 : 380);
+  }));
+  let sx = 0; box.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) { hold = Date.now() + 7000; show(cur + (dx < 0 ? 1 : -1)); tick(); } }, { passive: true });
+})();
+
+
+
 document.querySelectorAll('[data-tour]').forEach(b => b.addEventListener('click', () => { setMenu(false); startTour(); }));
 // click sound (generated with Web Audio — no file to load), with an on/off toggle
 const SND_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
@@ -4295,16 +4426,97 @@ addEventListener('resize', () => {
   $('#hintText').textContent = coarse ? 'Swipe to look around · tap the tags' : 'Drag to look around · click the glowing tags';
 });
 
+/* ------------------------------------------------------------------ phone home: swipe around the room, case study cards */
+function initPhoneHome() {
+  const hero = $('#mHero'), pan = $('#mPan'), tip = $('#mTip'), rail = $('#mRail'), dots = [...document.querySelectorAll('#mDots i')];
+  if (!hero || !pan) return;
+  let x = 0, tx = 0, min = 0, vel = 0, drag = null, moved = 0, raf = 0, tilt = 0;
+  const measure = () => { min = Math.min(0, hero.clientWidth - pan.offsetWidth); };
+  const clampX = v => Math.max(min, Math.min(0, v));
+  const startAt = () => clampX(hero.clientWidth / 2 - pan.offsetWidth * .405);   // desk, laptop and photo frame in view
+  const loop = () => {
+    if (!drag) { tx = clampX(tx + vel); vel *= .88; if (Math.abs(vel) < .1) vel = 0; }
+    x += (clampX(tx + tilt) - x) * (drag ? .5 : .12);
+    pan.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+    raf = (drag || vel || Math.abs(clampX(tx + tilt) - x) > .3) ? requestAnimationFrame(loop) : 0;
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+  const hideTip = () => tip && tip.classList.add('gone');
+  measure();
+  // arrive: drift across the room from the left, so it's clear the picture moves
+  x = clampX(startAt() + (reduceMotion ? 0 : 160)); tx = startAt(); kick();
+  addEventListener('resize', () => { measure(); tx = clampX(tx); kick(); });
+  pan.addEventListener('pointerdown', e => { drag = { x0: e.clientX, y0: e.clientY, t0: tx, last: e.clientX, axis: null }; moved = 0; vel = 0; });
+  addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (!drag.axis && Math.hypot(dx, dy) > 6) drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    if (drag.axis !== 'x') return;
+    moved = Math.abs(dx); vel = Math.max(-30, Math.min(30, (e.clientX - drag.last) * .7)); drag.last = e.clientX;
+    tx = clampX(drag.t0 + dx); hideTip(); kick();
+  }, { passive: true });
+  const up = () => { if (drag) { drag = null; kick(); } };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  // a swipe that ends on a tag shouldn't open it
+  pan.addEventListener('click', e => { if (moved > 8) { e.stopPropagation(); e.preventDefault(); } moved = 0; }, true);
+  // Android phones: tilting the phone looks around a little (iPhones ask permission for this, so they just swipe)
+  if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== 'function' && !reduceMotion) {
+    addEventListener('deviceorientation', e => { if (e.gamma == null) return; tilt = Math.max(-1, Math.min(1, e.gamma / 25)) * -40; kick(); }, { passive: true });
+  }
+  setTimeout(hideTip, 7000);
+  // the evening picture loads when it's needed (evening, or the lamp cord is pulled), otherwise a few seconds later
+  const ni = pan.querySelector('img[data-src]'), loadNight = () => { if (ni && !ni.src) ni.src = ni.dataset.src; };
+  if (document.body.classList.contains('room-night')) loadNight(); else { setTimeout(loadNight, 5000); new MutationObserver(() => document.body.classList.contains('room-night') && loadNight()).observe(document.body, { attributes: true, attributeFilter: ['class'] }); }
+  // case study cards
+  document.querySelectorAll('[data-mcase]').forEach(b => {
+    b.addEventListener('click', () => visit('laptop', { caseId: b.dataset.mcase }));
+    b.addEventListener('touchstart', () => warmCase(b.dataset.mcase, 30), { passive: true });
+  });
+  if (rail && dots.length) rail.addEventListener('scroll', () => {
+    const cards = rail.children, mid = rail.scrollLeft + rail.clientWidth / 2;
+    let best = 0, bd = 1e9; [...cards].forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+    dots.forEach((d, i) => d.classList.toggle('on', i === best));
+  }, { passive: true });
+}
+
+/* ------------------------------------------------------------------ warm-up: fetch case study pictures ahead of time, so pages open instantly */
+const warmed = {};
+function warmCase(id, n = 8) {
+  if (warmed[id] || !CASES.some(c => c.id === id)) return; warmed[id] = 1;
+  try {
+    const t = document.createElement('template'); t.innerHTML = renderCase(id);   // a template never downloads anything by itself
+    [...t.content.querySelectorAll('img[src]')].slice(0, n).forEach(i => { const im = new Image(); im.decoding = 'async'; im.src = i.getAttribute('src'); });
+  } catch (e) { }
+}
+function warmCases() {
+  const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
+  const ids = CASES.map(c => c.id); let i = 0;
+  (function next() { if (i < ids.length) { warmCase(ids[i++], 5); setTimeout(next, 1500); } })();
+}
+// pointing at a case study card fetches the rest of its pictures before the click lands
+document.addEventListener('pointerover', e => { const b = e.target.closest && e.target.closest('[data-case]'); if (b) warmCase(b.dataset.case, 30); }, { passive: true });
+document.addEventListener('touchstart', e => { const b = e.target.closest && e.target.closest('[data-case]'); if (b) warmCase(b.dataset.case, 30); }, { passive: true });
+
 /* ------------------------------------------------------------------ boot */
 (async function boot() {
   const L = window.__load || { set() { }, finish() { } };
   if (ROOM2D) {
     $('#h2Status').textContent = 'Open to Product, UX & UI/UX Designer roles'; $('#h2Resume').href = SITE.resumePdf;
-    if (!coarse) { const tp = $('.h2-tip'); if (tp) tp.textContent = 'Click the glowing tags in my room'; const l3 = $('.h2-3d'); if (l3) l3.textContent = 'Try my 3D room instead (needs a faster computer)'; }
+    if (!coarse) { const tp = $('.h2-tip'); if (tp) tp.textContent = 'Click the glowing tags in my room'; const l3 = $('.h2-3d');  }
     const hm = $('#home2d'); hm.addEventListener('scroll', () => document.body.classList.toggle('h2-scrolled', hm.scrollTop > 260), { passive: true });
-    window.__roomReady = true; L.finish();
+    window.__roomReady = true; L.finish(); setTimeout(warmCases, 3000);
+    initPhoneHome();
     const h0 = location.hash.slice(1); if (h0 && (HASH[h0] || h0.startsWith('case-'))) routeHash();
     return;
+  }
+  // a link straight to a page (e.g. a case study on the resume): open it now and set up the room behind it
+  let early = null;
+  if (window.__deep) {
+    let h0 = decodeURIComponent(location.hash.slice(1)); if (h0 === 'case-decix' || h0 === 'case-decixlab') h0 = 'case-medislot';
+    const cid = h0.startsWith('case-') && CASES.some(c => 'case-' + c.id === h0) ? h0.slice(5) : null;
+    const key = cid ? 'laptop' : HASH[h0];
+    if (key && key !== 'poster') { early = key; openPanel(key, cid); }
+    L.finish();
   }
   const nextFrame = () => new Promise(r => document.hidden ? setTimeout(r, 0) : requestAnimationFrame(() => setTimeout(r, 0)));
   L.set(35, 'Unpacking fonts');
@@ -4342,6 +4554,8 @@ addEventListener('resize', () => {
   window.__roomReady = true;
   requestAnimationFrame(() => requestAnimationFrame(() => L.finish()));
   const h = location.hash.slice(1);
+  if (early && panelKey) { const o = OBJ[panelKey]; if (o) { cam.pos.copy(o.cam.pos); cam.look.copy(o.cam.look); cam.mode = 'focus'; setObjOpen(panelKey, true); } else cam.pos.copy(HOME); warmCases(); return; }
+  setTimeout(warmCases, 4000);
   if (h === 'photo') { cam.pos.copy(HOME); enterPhoto(); return; }
   if (h && (HASH[h] || h.startsWith('case-'))) { cam.pos.copy(HOME); routeHash(); return; }
   camFly(HOME.clone(), HOME.clone().add(dirOf(startYaw, -.14)), reduceMotion ? .01 : 2.6, () => {
